@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Message Wall</h2>
+<p>Share your wishes, memories, or a short story. You can attach an optional audio greeting.</p>
+
+<form class="message-form" action="{{ url_for('messages') }}" method="post" enctype="multipart/form-data">
+  <div class="form-row">
+    <label for="name">Name*</label>
+    <input type="text" id="name" name="name" required />
+  </div>
+  <div class="form-row">
+    <label for="email">Email (optional)</label>
+    <input type="email" id="email" name="email" />
+  </div>
+  <div class="form-row">
+    <label for="message">Message*</label>
+    <textarea id="message" name="message" rows="4" required></textarea>
+  </div>
+  <div class="form-row">
+    <label for="audio">Audio greeting (optional, mp3/m4a/wav/aac/ogg, ≤ 25MB)</label>
+    <input type="file" id="audio" name="audio" accept="audio/*" />
+  </div>
+  <button class="btn" type="submit">Submit</button>
+</form>
+
+<hr />
+
+<div class="messages">
+  {% for m in messages %}
+    <article class="message">
+      <header>
+        <strong>{{ m.name }}</strong>
+        <span class="date">{{ m.created_at[:10] }}</span>
+      </header>
+      <p>{{ m.message }}</p>
+      {% if m.audio_path %}
+        <audio controls src="{{ m.audio_path }}"></audio>
+      {% endif %}
+    </article>
+  {% else %}
+    <p>No messages yet. Be the first to share!</p>
+  {% endfor %}
+</div>
+{% endblock %}

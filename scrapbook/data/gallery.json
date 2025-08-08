@@ -1,0 +1,8 @@
+[
+  {"image": "/static/img/sample1.jpg", "thumb": "/static/img/sample1.jpg", "caption": "Childhood smiles"},
+  {"image": "/static/img/sample2.jpg", "thumb": "/static/img/sample2.jpg", "caption": "School days"},
+  {"image": "/static/img/sample3.jpg", "thumb": "/static/img/sample3.jpg", "caption": "Wedding"},
+  {"image": "/static/img/sample4.jpg", "thumb": "/static/img/sample4.jpg", "caption": "First home"},
+  {"image": "/static/img/sample5.jpg", "thumb": "/static/img/sample5.jpg", "caption": "Family trip"},
+  {"image": "/static/img/sample6.jpg", "thumb": "/static/img/sample6.jpg", "caption": "Birthday bash"}
+]

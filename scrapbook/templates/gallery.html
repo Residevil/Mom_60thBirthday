@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Photo & Video Gallery</h2>
+<div class="gallery-grid" id="galleryGrid">
+  {% for item in gallery_items %}
+    <figure class="gallery-item" data-full="{{ item.image }}" data-caption="{{ item.caption }}">
+      <img src="{{ item.thumb or item.image }}" alt="{{ item.caption }}" />
+      <figcaption>{{ item.caption }}</figcaption>
+    </figure>
+  {% endfor %}
+</div>
+
+<div id="lightbox" class="lightbox hidden">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImage" alt="Preview" />
+  <p id="lightboxCaption"></p>
+</div>
+
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+{% endblock %}

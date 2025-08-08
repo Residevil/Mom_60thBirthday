@@ -1,0 +1,8 @@
+[
+  {"year": 1965, "title": "Early Days", "caption": "A beautiful beginning.", "image": "/static/img/sample1.jpg", "audio": null},
+  {"year": 1985, "title": "Graduation", "caption": "Achievement and pride.", "image": "/static/img/sample2.jpg", "audio": null},
+  {"year": 1990, "title": "Wedding Day", "caption": "A day to remember.", "image": "/static/img/sample3.jpg", "audio": null},
+  {"year": 1995, "title": "First Home", "caption": "A place filled with love.", "image": "/static/img/sample4.jpg", "audio": null},
+  {"year": 2005, "title": "Family Adventures", "caption": "Trips, laughs, and stories.", "image": "/static/img/sample5.jpg", "audio": null},
+  {"year": 2025, "title": "60th Birthday", "caption": "Celebrating six decades of love and wisdom.", "image": "/static/img/sample6.jpg", "audio": null}
+]

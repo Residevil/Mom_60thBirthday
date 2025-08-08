@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Happy 60th Birthday, Mom!</h1>
+    <p>A journey through six wonderful decades — childhood, family, career, and the moments in between.</p>
+    <div class="cta-buttons">
+      <a class="btn" href="{{ url_for('timeline') }}">Explore Timeline</a>
+      <a class="btn secondary" href="{{ url_for('gallery') }}">View Gallery</a>
+      <a class="btn secondary" href="{{ url_for('messages') }}">Message Wall</a>
+    </div>
+  </div>
+  {% if hero_images %}
+  <div class="hero-grid">
+    {% for img in hero_images %}
+      <div class="hero-thumb"><img src="{{ img }}" alt="Memories" /></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
