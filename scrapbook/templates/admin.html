@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin — Moderate Messages</h2>
+<p>Approve, unapprove, or delete messages. Approved messages appear on the Message Wall.</p>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Date</th>
+      <th>Name</th>
+      <th>Message</th>
+      <th>Audio</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for m in messages %}
+    <tr>
+      <td>{{ m.id }}</td>
+      <td>{{ m.created_at[:19].replace('T', ' ') }}</td>
+      <td>{{ m.name }}</td>
+      <td class="cell-message">{{ m.message }}</td>
+      <td>{% if m.audio_path %}<audio controls src="{{ m.audio_path }}"></audio>{% else %}—{% endif %}</td>
+      <td>{{ 'Approved' if m.approved else 'Pending' }}</td>
+      <td>
+        {% if not m.approved %}
+          <form class="inline" method="post" action="{{ url_for('admin_approve', message_id=m.id) }}">
+            <button class="btn small" type="submit">Approve</button>
+          </form>
+        {% else %}
+          <form class="inline" method="post" action="{{ url_for('admin_unapprove', message_id=m.id) }}">
+            <button class="btn small secondary" type="submit">Unapprove</button>
+          </form>
+        {% endif %}
+        <form class="inline" method="post" action="{{ url_for('admin_delete', message_id=m.id) }}" onsubmit="return confirm('Delete this message?');">
+          <button class="btn small danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

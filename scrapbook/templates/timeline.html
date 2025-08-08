@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Interactive Timeline</h2>
+<p>Click through the years and explore stories, photos, and audio snippets.</p>
+<div id="timeline" class="timeline">
+  {% for ev in timeline_events %}
+    <div class="timeline-item" data-year="{{ ev.year }}">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>{{ ev.year }} — {{ ev.title }}</h3>
+        <p>{{ ev.caption }}</p>
+        {% if ev.image %}
+          <img src="{{ ev.image }}" alt="{{ ev.title }}" />
+        {% endif %}
+        {% if ev.audio %}
+          <audio controls src="{{ ev.audio }}"></audio>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+<script src="{{ url_for('static', filename='js/timeline.js') }}"></script>
+{% endblock %}
